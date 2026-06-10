@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF 转 Word - 在线转换工具</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="6" fill="#2563eb"/>
+            <path d="M8 10h16M8 16h12M8 22h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span>PDF → Word</span>
+        </div>
+        <p class="tagline">快速将 PDF 转换为可编辑的 Word 文档</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- ── Drop / Select Zone ────────────────────────────────── -->
+      <div id="dropZone" class="drop-zone">
+        <div class="drop-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4v28M12 20l12 12 12-12" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 34v4a4 4 0 004 4h24a4 4 0 004-4v-4" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="drop-title">拖拽 PDF 到此处</h2>
+        <p class="drop-hint">或点击下方按钮选择文件</p>
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" hidden />
+        <button id="selectBtn" class="btn btn-primary" type="button">选择文件</button>
+        <p class="drop-limit">支持最大 50MB 的 PDF 文件</p>
+      </div>
+
+      <!-- ── File Info ──────────────────────────────────────────── -->
+      <div id="fileInfo" class="file-info hidden">
+        <div class="file-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="#2563eb" stroke-width="2" fill="#ebf4ff"/>
+            <path d="M14 2v6h6" stroke="#2563eb" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="file-meta">
+          <span id="fileName" class="file-name"></span>
+          <span id="fileSize" class="file-size"></span>
+        </div>
+        <button id="removeBtn" class="btn-icon" title="移除文件" type="button">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5l10 10M15 5L5 15" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- ── Progress ───────────────────────────────────────────── -->
+      <div id="progressArea" class="progress-area hidden">
+        <div class="progress-bar-track">
+          <div id="progressBar" class="progress-bar-fill"></div>
+        </div>
+        <div class="progress-status">
+          <span id="progressStage" class="progress-stage">等待上传</span>
+          <span id="progressPercent" class="progress-pct">0%</span>
+        </div>
+        <!-- Details shown during OCR -->
+        <p id="progressDetail" class="progress-detail hidden"></p>
+      </div>
+
+      <!-- ── Result ─────────────────────────────────────────────── -->
+      <div id="resultArea" class="result-area hidden">
+        <div class="result-icon success">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="#16a34a" opacity="0.1"/>
+            <path d="M16 24l6 6 10-10" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="result-title">转换完成</h3>
+        <p class="result-msg">文件已自动下载到本地</p>
+        <div class="result-actions">
+          <button id="downloadBtn" class="btn btn-success" type="button">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M10 3v10M5 9l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 15v2a2 2 0 002 2h10a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            再次下载
+          </button>
+          <button id="convertAgainBtn" class="btn btn-ghost" type="button">继续转换</button>
+        </div>
+      </div>
+
+      <!-- ── Error ──────────────────────────────────────────────── -->
+      <div id="errorArea" class="result-area hidden">
+        <div class="result-icon error">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="20" fill="#dc2626" opacity="0.1"/>
+            <path d="M16 16l16 16M32 16L16 32" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="result-title">转换失败</h3>
+        <p id="errorMessage" class="result-msg"></p>
+        <button id="retryBtn" class="btn btn-primary" type="button">重试</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>文件仅临时保存，10 分钟后自动清理</p>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
